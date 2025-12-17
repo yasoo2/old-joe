@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: joe-engine
+    env: node
+    buildCommand: npm install
+    startCommand: node render-server.mjs
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 4001
+      - key: PUBLIC_BASE_URL
+        value: https://joe-engine.onrender.com
+    healthCheckPath: /health
+    autoDeploy: true
+    plan: free

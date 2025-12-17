@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Login Button - Joe AI Engine v3.0</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+        
+        .test-container {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+        
+        .login-btn {
+            background: linear-gradient(135deg, #4dff91 0%, #3d7eff 100%);
+            color: black;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(77, 255, 145, 0.3);
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(77, 255, 145, 0.4);
+        }
+        
+        .status {
+            margin-top: 2rem;
+            padding: 1rem;
+            border-radius: 10px;
+            font-weight: 500;
+        }
+        
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .status.loading {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <div class="logo">Joe AI Engine v3.0</div>
+        <div class="subtitle">Test Login Button Integration</div>
+        
+        <button class="login-btn" id="loginBtn">
+            <i class="fas fa-robot"></i> Joe AI Engine
+        </button>
+        
+        <div id="status" class="status" style="display: none;"></div>
+    </div>
+
+    <!-- Joe AI Widget Integration -->
+    <script src="http://localhost:4002/client/widget.js"></script>
+    
+    <script>
+        // Joe AI Widget Configuration
+        window.JoeAIConfig = {
+            apiUrl: 'http://localhost:4002',
+            position: 'bottom-right',
+            theme: 'dark',
+            primaryColor: '#4dff91',
+            secondaryColor: '#3d7eff',
+            autoOpen: false,
+            welcomeMessage: 'مرحباً! أنا جو، مساعدك الذكي. كيف يمكنني مساعدتك في بناء مشروعك التالي؟',
+            features: {
+                webDevelopment: true,
+                mobileApps: true,
+                dataAnalysis: true,
+                automation: true,
+                deployment: true
+            }
+        };
+
+        // Test login button functionality
+        document.getElementById('loginBtn').addEventListener('click', function() {
+            const status = document.getElementById('status');
+            status.style.display = 'block';
+            status.className = 'status loading';
+            status.textContent = 'جاري تحميل نظام جو الذكي...';
+            
+            try {
+                // Load Joe AI Widget
+                if (!document.getElementById('joe-ai-widget-script')) {
+                    const script = document.createElement('script');
+                    script.id = 'joe-ai-widget-script';
+                    script.src = 'http://localhost:4002/client/widget.js';
+                    document.head.appendChild(script);
+                    
+                    // Wait for widget to load then open it
+                    script.onload = () => {
+                        setTimeout(() => {
+                            if (window.JoeAIWidget) {
+                                window.JoeAIWidget.toggle();
+                                status.className = 'status success';
+                                status.textContent = '✅ تم فتح نظام جو الذكي بنجاح!';
+                            } else {
+                                // Fallback to new tab
+                                window.open('http://localhost:4002/client/xelite-interface.html', '_blank', 'width=1200,height=800');
+                                status.className = 'status success';
+                                status.textContent = '✅ تم فتح نظام جو الذكي في نافذة جديدة!';
+                            }
+                        }, 1000);
+                    };
+                    
+                    script.onerror = () => {
+                        status.className = 'status error';
+                        status.textContent = '❌ فشل تحميل الودجت، جاري فتح النظام في نافذة جديدة...';
+                        window.open('http://localhost:4002/client/xelite-interface.html', '_blank', 'width=1200,height=800');
+                        setTimeout(() => {
+                            status.className = 'status success';
+                            status.textContent = '✅ تم فتح نظام جو الذكي في نافذة جديدة!';
+                        }, 2000);
+                    };
+                } else {
+                    // Widget already loaded, just toggle it
+                    if (window.JoeAIWidget) {
+                        window.JoeAIWidget.toggle();
+                        status.className = 'status success';
+                        status.textContent = '✅ تم فتح نظام جو الذكي بنجاح!';
+                    } else {
+                        window.open('http://localhost:4002/client/xelite-interface.html', '_blank', 'width=1200,height=800');
+                        status.className = 'status success';
+                        status.textContent = '✅ تم فتح نظام جو الذكي في نافذة جديدة!';
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading Joe AI:', error);
+                status.className = 'status error';
+                status.textContent = '❌ حدث خطأ: ' + error.message;
+            }
+        });
+        
+        // Add keyboard shortcut
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'j') {
+                e.preventDefault();
+                document.getElementById('loginBtn').click();
+            }
+        });
+        
+        // Auto-show welcome message after 2 seconds
+        setTimeout(() => {
+            const status = document.getElementById('status');
+            status.style.display = 'block';
+            status.className = 'status success';
+            status.textContent = '💡 اضغط على زر Joe AI Engine أو استخدم Ctrl+J لفتح النظام الجديد';
+        }, 2000);
+    </script>
+</body>
+</html>
